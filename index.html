@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний шар предсказаний 2027</title>
+<meta name="claude:search" content="Анимированная новогодняя игра для электронной доски в стиле Мастерской Санты: эльфы работают у конвейера с подарками, мерцает гирлянда, идёт снег. Участник выбирает знак зодиака и восточный знак, трясёт волшебный шар или выбирает сферу жизни и получает шуточный добрый прогноз на 2027 год Огненной Козы с мемами. Похоже на гадание, печенье с предсказанием и новогоднюю открытку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: озорной и тёплый, как эльф-ведущий на детском утреннике для взрослых.
+   IDEA: Мастерская Санты ночью — эльфы трудятся, конвейер везёт подарки, в центре волшебный снежный шар.
+   PICTURE: полноэкранная сцена мастерской + верстак с шаром и тремя эльфами; всё мерцает и движется.
+   COLOUR and TYPE: стены клюквенного дерева #4a1020, хвоя #1f7a4f, золото #ffcf5a, пергамент #fff6e2; Lobster + Nunito.
+   LAYOUT: слева верстак с шаром и эльфами, справа пергаментный свиток с шагами; внизу конвейер; на узком — стопкой. */
+:root{color-scheme:dark;--wall:#4a1020;--wall2:#230610;--ink:#fff6e2;--pine:#1f7a4f;--gold:#ffcf5a;--berry:#e8344e;--parch:#fff6e2;--pink:#3a1a12}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--wall2);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.shine{background:linear-gradient(100deg,#ffcf5a 0,#fff6c8 20%,#ff8fa3 40%,#ffcf5a 60%,#b9ffd9 80%,#ffcf5a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.bulb{animation:twinkle 1.6s ease-in-out infinite}
+.aur{animation:aur 7s ease-in-out infinite alternate}
+@keyframes aur{from{opacity:.25;transform:translateX(-20px)}to{opacity:.8;transform:translateX(20px)}}
+.fire{animation:fire 1.2s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes fire{0%{transform:scaleY(.85)}50%{transform:scaleY(1.08) skewX(3deg)}100%{transform:scaleY(.95) skewX(-3deg)}}
+.glowf{animation:glowf 1.4s ease-in-out infinite alternate}
+@keyframes glowf{from{opacity:.55}to{opacity:.9}}
+.star{animation:twinkle 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.toy{animation:bob 3s ease-in-out infinite;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+</style>
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="wallG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5c1528"/><stop offset="1" stop-color="#1e050d"/></linearGradient>
+    <linearGradient id="skyG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#081530"/><stop offset="1" stop-color="#1d3c6e"/></linearGradient>
+    <radialGradient id="fireG"><stop offset="0" stop-color="#ffb347" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warm" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".18"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+    <clipPath id="win"><path d="M110 330 V170 a110 110 0 0 1 220 0 V330z"/></clipPath>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wallG)"/>
+  <g stroke="#000" stroke-opacity=".18" stroke-width="3"><path d="M100 0v900M220 0v900M340 0v900M460 0v900M580 0v900M700 0v900M820 0v900M940 0v900M1060 0v900M1180 0v900M1300 0v900M1420 0v900M1540 0v900"/></g>
+  <rect width="1600" height="900" fill="url(#warm)"/>
+  <!-- балки -->
+  <rect y="0" width="1600" height="46" fill="#6e3f20"/><rect y="40" width="1600" height="8" fill="#3d200e"/>
+  <rect x="40" y="0" width="34" height="900" fill="#6e3f20"/><rect x="1526" y="0" width="34" height="900" fill="#6e3f20"/>
+  <!-- окно с сиянием -->
+  <g clip-path="url(#win)">
+    <rect x="100" y="50" width="240" height="290" fill="url(#skyG)"/>
+    <path class="aur" d="M90 170 C150 120 220 210 350 140 L350 200 C230 260 150 180 90 230z" fill="#4dffb0" opacity=".5"/>
+    <path class="aur" style="animation-delay:-3s" d="M90 210 C170 160 240 250 350 190 L350 230 C240 290 160 210 90 260z" fill="#ff7ad9" opacity=".35"/>
+    <circle cx="275" cy="120" r="22" fill="#fff3c4"/>
+    <path d="M90 330 Q170 280 230 310 T350 295 V340 H90z" fill="#eef7ff"/>
+    <g fill="#fff"><circle class="star" cx="150" cy="100" r="2.4"/><circle class="star" style="animation-delay:-1s" cx="200" cy="80" r="1.8"/><circle class="star" style="animation-delay:-2s" cx="310" cy="170" r="2"/></g>
+  </g>
+  <path d="M110 330 V170 a110 110 0 0 1 220 0 V330z" fill="none" stroke="#7a4a28" stroke-width="16"/>
+  <path d="M220 60 V330 M110 230 H330" stroke="#7a4a28" stroke-width="9"/>
+  <path d="M96 336 h248 v18 h-248z" fill="#8a5630"/><path d="M96 336 q30 -14 60 0 q30 -14 60 0 q30 -14 60 0 q30 -14 64 0z" fill="#fff"/>
+  <!-- полки с игрушками -->
+  <g transform="translate(1250 150)">
+    <rect x="0" y="80" width="250" height="14" fill="#8a5630"/><rect x="0" y="210" width="250" height="14" fill="#8a5630"/>
+    <g class="toy"><rect x="18" y="36" width="44" height="44" rx="6" fill="#1f7a4f"/><rect x="36" y="36" width="8" height="44" fill="#ffcf5a"/></g>
+    <g class="toy" style="animation-delay:-1s"><circle cx="110" cy="58" r="22" fill="#e8344e"/><path d="M90 58 h40" stroke="#fff" stroke-width="5"/></g>
+    <g class="toy" style="animation-delay:-2s"><circle cx="180" cy="62" r="18" fill="#b5793d"/><circle cx="166" cy="44" r="8" fill="#b5793d"/><circle cx="194" cy="44" r="8" fill="#b5793d"/><circle cx="180" cy="64" r="7" fill="#e6b483"/></g>
+    <g class="toy" style="animation-delay:-.5s"><rect x="20" y="170" width="70" height="30" rx="4" fill="#2f6fd1"/><circle cx="35" cy="204" r="8" fill="#222"/><circle cx="75" cy="204" r="8" fill="#222"/><rect x="60" y="150" width="20" height="22" fill="#2f6fd1"/></g>
+    <g class="toy" style="animation-delay:-1.5s"><path d="M130 205 l20 -60 20 60z" fill="#1f7a4f"/><circle cx="150" cy="140" r="6" fill="#ffcf5a"/></g>
+    <g class="toy" style="animation-delay:-2.5s"><rect x="190" y="166" width="40" height="40" rx="5" fill="#ffcf5a"/><rect x="190" y="182" width="40" height="8" fill="#e8344e"/></g>
+  </g>
+  <!-- камин -->
+  <g transform="translate(1230 610)">
+    <circle cx="130" cy="170" r="260" fill="url(#fireG)" class="glowf"/>
+    <rect x="0" y="0" width="270" height="290" fill="#7a2b1c"/>
+    <g fill="#5a1d12"><rect x="0" y="30" width="270" height="6"/><rect x="0" y="80" width="270" height="6"/><rect x="0" y="130" width="270" height="6"/></g>
+    <rect x="-20" y="-20" width="310" height="34" rx="6" fill="#3d200e"/>
+    <path d="M50 290 V150 a85 85 0 0 1 170 0 V290z" fill="#1a0705"/>
+    <path class="fire" d="M85 290 C70 230 110 220 105 170 C140 210 150 160 135 130 C190 180 200 240 185 290z" fill="#ff8a1f"/>
+    <path class="fire" style="animation-delay:-.4s" d="M110 290 C105 250 130 240 130 210 C150 240 165 250 160 290z" fill="#ffd34d"/>
+  </g>
+  <!-- гирлянда -->
+  <path d="M0 70 Q200 150 400 70 T800 70 T1200 70 T1600 70" fill="none" stroke="#173b22" stroke-width="5"/>
+  <g id="bulbs"></g>
+  <!-- звёзды под потолком -->
+  <g fill="#ffcf5a">
+    <path class="star" d="M560 120l8 18 20 2-15 13 5 19-18-10-18 10 5-19-15-13 20-2z"/>
+    <path class="star" style="animation-delay:-1.2s" d="M1040 130l6 14 15 1-11 10 4 15-14-8-14 8 4-15-11-10 15-1z"/>
+    <path class="star" style="animation-delay:-.6s" d="M780 160l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>
+  </g>
+</svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+.top{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding:clamp(64px,8vh,96px) max(4vw,16px) 0;max-width:1500px;margin:0 auto}
+.top h1{font:400 clamp(36px,4.4vw,64px)/1 Lobster,cursive;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.top p{margin:4px 0 0;color:#fff0e4;text-shadow:0 2px 6px #000,0 0 14px #3a0a14;font-weight:700;font-size:clamp(16px,1.3vw,20px)}
+.snd{min-height:48px;padding:8px 18px;border-radius:99px;border:2px solid rgba(255,207,90,.6);background:rgba(0,0,0,.3);color:var(--gold);font-weight:800}
+</style>
+<header class="top">
+  <div>
+    <h1 class="shine">Мастерская Санты</h1>
+    <p>Эльфы уже упаковали твой прогноз на 2027 год. Осталось его забрать!</p>
+  </div>
+  <button class="snd" id="snd" type="button" aria-pressed="true">Звук: вкл</button>
+</header>
+
+<style>
+.stage{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(12px,2.5vw,40px);align-items:center;max-width:1500px;margin:0 auto;padding:clamp(8px,2vh,24px) max(4vw,16px) 130px}
+.bench svg{width:100%;height:auto;max-height:72vh;overflow:visible;display:block;margin:auto}
+#globe{transform-origin:300px 430px;transform-box:view-box}
+.shake #globe{animation:shake 1.8s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{0%,100%{transform:rotate(0)}8%{transform:rotate(-11deg) translateX(-10px)}18%{transform:rotate(10deg) translateX(10px)}30%{transform:rotate(-9deg)}42%{transform:rotate(8deg)}55%{transform:rotate(-5deg)}68%{transform:rotate(4deg)}82%{transform:rotate(-2deg)}}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(300px)}}
+.shake .flake{animation-duration:.7s!important}
+.halo{animation:halo 3s ease-in-out infinite}
+@keyframes halo{50%{opacity:.35;transform:scale(1.06)}}
+.halo{transform-origin:300px 250px;transform-box:view-box}
+.hammer{animation:hammer .7s ease-in-out infinite;transform-box:view-box}
+@keyframes hammer{0%,100%{transform:rotate(-35deg)}45%{transform:rotate(25deg)}}
+.carry{animation:carry 1.2s ease-in-out infinite}
+@keyframes carry{50%{transform:translateY(-12px)}}
+.wave{animation:wave 1s ease-in-out infinite;transform-box:view-box}
+@keyframes wave{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(30deg)}}
+.blink{animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.blink{transform-box:fill-box;transform-origin:center}
+.shake .elf{animation:jump .45s ease-in-out 4}
+@keyframes jump{50%{transform:translateY(-34px)}}
+.bell{animation:ring 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes ring{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.spark{animation:twinkle 1.2s ease-in-out infinite}
+</style>
+<main class="stage" id="stage">
+<div class="bench">
+<svg viewBox="0 0 600 520" role="img" aria-label="Волшебный снежный шар на верстаке, вокруг работают три эльфа">
+  <defs>
+    <radialGradient id="glass" cx="36%" cy="28%" r="78%"><stop offset="0" stop-color="#eaf7ff" stop-opacity=".6"/><stop offset=".45" stop-color="#8cc4e0" stop-opacity=".2"/><stop offset="1" stop-color="#1c4d6b" stop-opacity=".55"/></radialGradient>
+    <radialGradient id="sky2" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#3a6fa0"/><stop offset="1" stop-color="#0f2a48"/></radialGradient>
+    <radialGradient id="haloG"><stop offset=".55" stop-color="#ffcf5a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="baseG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f0546b"/><stop offset="1" stop-color="#8e1a2e"/></linearGradient>
+    <linearGradient id="bandG" x1="0" x2="1"><stop offset="0" stop-color="#b98a2a"/><stop offset=".5" stop-color="#fff0b8"/><stop offset="1" stop-color="#b98a2a"/></linearGradient>
+    <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a8683a"/><stop offset="1" stop-color="#5d3418"/></linearGradient>
+    <clipPath id="ball"><circle cx="300" cy="250" r="150"/></clipPath>
+    <!-- эльф без рук: 90x150, ноги на y=150 -->
+    <g id="elf">
+      <path d="M28 120 h14 v22 h-14z M48 120 h14 v22 h-14z" fill="#1f7a4f"/>
+      <path d="M20 142 q-2 -10 22 -6 v8 h-14 q-10 0 -8 -2z M70 142 q2 -10 -22 -6 v8 h14 q10 0 8 -2z" fill="#6b3f22"/>
+      <path d="M22 70 h46 l10 54 h-66z" fill="#e8344e"/>
+      <rect x="16" y="98" width="58" height="9" fill="#3d200e"/><rect x="39" y="96" width="12" height="13" rx="2" fill="#ffcf5a"/>
+      <path d="M22 70 l23 20 23 -20" fill="#fff" />
+      <path d="M8 40 l14 6 -12 8z M82 40 l-14 6 12 8z" fill="#f2b98e"/>
+      <circle cx="45" cy="48" r="23" fill="#f6caa0"/>
+      <circle cx="33" cy="54" r="5" fill="#ff8a9a" opacity=".6"/><circle cx="57" cy="54" r="5" fill="#ff8a9a" opacity=".6"/>
+      <g class="blink"><circle cx="37" cy="46" r="3" fill="#2a1a10"/><circle cx="53" cy="46" r="3" fill="#2a1a10"/></g>
+      <path d="M37 56 q8 8 16 0" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M20 34 Q40 -16 84 6 Q62 6 70 34z" fill="#1f7a4f"/>
+      <rect x="18" y="28" width="54" height="11" rx="5" fill="#fff"/>
+      <circle cx="86" cy="8" r="8" fill="#ffcf5a" class="spark"/>
+    </g>
+  </defs>
+  <ellipse class="halo" cx="300" cy="250" rx="205" ry="205" fill="url(#haloG)"/>
+  <!-- верстак -->
+  <rect x="10" y="432" width="580" height="30" rx="6" fill="url(#wood)"/>
+  <rect x="40" y="462" width="26" height="58" fill="#5d3418"/><rect x="534" y="462" width="26" height="58" fill="#5d3418"/>
+  <path d="M10 440 h580" stroke="#fff" stroke-opacity=".2" stroke-width="3"/>
+  <g id="globe">
+    <g clip-path="url(#ball)">
+      <rect x="140" y="90" width="320" height="320" fill="url(#sky2)"/>
+      <path d="M150 220 C220 180 300 250 450 190 L450 230 C320 280 230 220 150 260z" fill="#4dffb0" opacity=".25" class="aur"/>
+      <ellipse cx="300" cy="370" rx="190" ry="62" fill="#f4fbff"/>
+      <!-- домик Санты -->
+      <g transform="translate(300 268)">
+        <rect x="0" y="22" width="96" height="66" rx="4" fill="#f2c9a0"/>
+        <path d="M-10 26 L48 -14 L106 26 Z" fill="#e8344e"/>
+        <path d="M-12 24 h120 v8 h-120z" fill="#fff"/>
+        <rect x="10" y="42" width="30" height="26" rx="3" fill="#ffcf5a" class="glowf"/>
+        <rect x="56" y="46" width="28" height="42" rx="3" fill="#8e1a2e"/>
+        <rect x="70" y="-20" width="14" height="26" fill="#7a2b1c"/>
+      </g>
+      <!-- ёлка -->
+      <g transform="translate(222 185)">
+        <rect x="-8" y="150" width="16" height="22" fill="#6b3f22"/>
+        <path d="M0 0 L50 80 H-50Z" fill="#1f8a55"/><path d="M0 36 L62 122 H-62Z" fill="#1a7a4a"/><path d="M0 78 L72 158 H-72Z" fill="#14663c"/>
+        <g fill="#ffcf5a"><circle class="spark" cx="-16" cy="62" r="5"/><circle class="spark" style="animation-delay:-.4s" cx="22" cy="104" r="5"/><circle class="spark" style="animation-delay:-.8s" cx="-28" cy="140" r="5"/><circle class="spark" style="animation-delay:-.2s" cx="36" cy="146" r="5"/></g>
+        <g fill="#e8344e"><circle cx="16" cy="56" r="5"/><circle cx="-14" cy="104" r="5"/><circle cx="6" cy="140" r="5"/></g>
+        <path class="spark" d="M0 -18 l5 11 12 2 -9 8 2 12 -10 -6 -10 6 2 -12 -9 -8 12 -2z" fill="#fff3b0"/>
+      </g>
+      <g id="flakes"></g>
+      <ellipse cx="240" cy="160" rx="60" ry="30" fill="#fff" opacity=".18" transform="rotate(-32 240 160)"/>
+    </g>
+    <circle cx="300" cy="250" r="150" fill="url(#glass)"/>
+    <circle cx="300" cy="250" r="150" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M182 205 a124 124 0 0 1 62 -92" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="8" stroke-linecap="round"/>
+    <path d="M200 365 Q300 400 400 365 L428 430 Q300 455 172 430Z" fill="url(#baseG)"/>
+    <path d="M186 398 Q300 428 414 398 L420 416 Q300 448 180 416Z" fill="url(#bandG)"/>
+    <text x="300" y="418" text-anchor="middle" font-family="Lobster,cursive" font-size="22" fill="#7a1426">2027</text>
+  </g>
+  <!-- эльф с молотком слева -->
+  <g class="elf" transform="translate(18 282)">
+    <use href="#elf"/>
+    <g class="hammer" style="transform-origin:78px 82px"><path d="M74 80 l30 -28" stroke="#f6caa0" stroke-width="10" stroke-linecap="round"/><path d="M98 58 l26 -26" stroke="#6b3f22" stroke-width="6"/><rect x="112" y="16" width="26" height="16" rx="3" fill="#8a8f99" transform="rotate(45 125 24)"/></g>
+    <path d="M18 80 l-10 28" stroke="#f6caa0" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(110 120)"><rect width="34" height="30" rx="4" fill="#2f6fd1"/><rect x="13" width="8" height="30" fill="#ffcf5a"/></g>
+  </g>
+  <!-- эльф с подарком справа -->
+  <g class="elf" transform="translate(470 282)">
+    <g class="carry">
+      <use href="#elf"/>
+      <g transform="translate(18 58)"><rect width="54" height="44" rx="4" fill="#ffcf5a"/><rect x="22" width="10" height="44" fill="#e8344e"/><path d="M27 0 c-14 -16 -26 -2 -10 0z M27 0 c14 -16 26 -2 10 0z" fill="#e8344e"/></g>
+      <path d="M14 82 l10 0 M76 82 l-10 0" stroke="#f6caa0" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- маленький эльф машет -->
+  <g class="elf" transform="translate(386 340) scale(.62)">
+    <use href="#elf"/>
+    <g class="wave" style="transform-origin:72px 80px"><path d="M72 80 l26 -30" stroke="#f6caa0" stroke-width="11" stroke-linecap="round"/></g>
+    <path d="M18 80 l-12 26" stroke="#f6caa0" stroke-width="11" stroke-linecap="round"/>
+    <path class="bell" d="M96 40 q0 -14 10 -14 q10 0 10 14 l4 6 h-28z" fill="#ffcf5a"/>
+  </g>
+</svg>
+</div>
+
+<style>
+.scroll{position:relative;border-radius:30px;padding:3px;background:conic-gradient(from var(--a,0deg),#ffcf5a,#e8344e,#4dffb0,#ffcf5a,#ff8fa3,#ffcf5a);animation:spin 6s linear infinite;box-shadow:0 0 40px rgba(255,207,90,.35),0 30px 60px rgba(0,0,0,.5)}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.panel{background:var(--parch);color:var(--pink);border-radius:27px;padding:clamp(18px,2.2vw,34px);min-height:min(66vh,640px);display:flex;flex-direction:column}
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ead7b5;transition:.3s}
+.dots i.on{background:var(--berry);width:34px;border-radius:9px}
+.view{display:none;flex:1;flex-direction:column}
+.view.on{display:flex;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.view h2{font:400 clamp(28px,2.6vw,40px)/1.1 Lobster,cursive;color:var(--berry);margin-bottom:6px}
+.lead{margin:0 0 14px;font-size:clamp(17px,1.3vw,20px);color:#6a4a3c;font-weight:700}
+.name{width:100%;font:800 22px Nunito,sans-serif;padding:14px 20px;border-radius:18px;border:3px solid #ead7b5;background:#fff;color:var(--pink);margin-bottom:14px}
+.name:focus{border-color:var(--berry);outline:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{min-height:76px;padding:8px 6px;border-radius:16px;border:3px solid #ead7b5;background:#fff;color:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;transition:transform .2s,border-color .2s,background .2s;position:relative}
+.tile:hover{transform:translateY(-3px) rotate(-1deg)}
+.tile b{font-size:17px;font-weight:900}
+.tile small{font-size:13px;color:#8a6a55;font-weight:700;line-height:1.2}
+.tile .g{font-size:28px;line-height:1;color:var(--pine)}
+.tile[aria-pressed=true]{border-color:var(--berry);background:#ffe8ec;transform:scale(1.04);box-shadow:0 0 0 3px var(--berry),0 8px 20px rgba(232,52,78,.3)}
+.tile .tag{position:absolute;top:-10px;right:-6px;background:var(--berry);color:#fff;font-size:12px;font-weight:900;padding:2px 8px;border-radius:99px;animation:twinkle 1.5s infinite}
+.navr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px;flex-wrap:wrap}
+.btn{min-height:60px;padding:12px 30px;border-radius:99px;border:0;font-weight:900;font-size:20px;background:var(--berry);color:#fff;box-shadow:0 6px 0 #9c1d33,0 10px 24px rgba(232,52,78,.35);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c1d33}
+.btn:disabled{background:#cdbba0;box-shadow:0 6px 0 #a8977c;cursor:not-allowed}
+.btn.gold{background:linear-gradient(180deg,#ffe08a,#ffbf3a);color:#5a2a00;box-shadow:0 6px 0 #c08a1c,0 10px 24px rgba(255,191,58,.45)}
+.btn.ghost{background:transparent;color:var(--pink);box-shadow:none;border:3px solid #ead7b5}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 6px 0 #c08a1c,0 0 0 14px rgba(255,207,90,.25)}}
+.need{font-size:15px;color:#a06a3a;font-weight:800}
+</style>
+<section class="scroll"><div class="panel" aria-live="polite">
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="view on" data-v="0">
+    <h2>Хо-хо-хо! Привет!</h2>
+    <p class="lead">Эльфы всю ночь гадали на мандаринах, сверялись со звёздами и восточным календарём. Твой прогноз на 2027 год почти готов, осталось сказать, кто ты.</p>
+    <div style="display:grid;gap:10px;margin:6px 0 10px">
+      <div class="fact2"><b>Звёзды 2027:</b> 26 июля Юпитер перейдёт из Льва в Деву, а 2 августа будет полное солнечное затмение.</div>
+      <div class="fact2"><b>Восток:</b> 6 февраля 2027 года начнётся год Красной Огненной Козы. Она любит творчество, уют и мягкую силу.</div>
+    </div>
+    <div class="navr"><span></span><button class="btn gold pulse" type="button" data-go="1">Начать магию!</button></div>
+  </div>
+
+  <div class="view" data-v="1">
+    <h2>Кто ты по звёздам?</h2>
+    <input class="name" id="name" maxlength="22" autocomplete="off" placeholder="Твоё имя (по желанию)">
+    <div class="grid" id="zod"></div>
+    <div class="navr"><button class="btn ghost" type="button" data-go="0">Назад</button><span class="need" data-need="z">Выбери свой знак</span><button class="btn" type="button" data-go="2" data-req="z">Дальше</button></div>
+  </div>
+
+  <div class="view" data-v="2">
+    <h2>А по восточному календарю?</h2>
+    <p class="lead">Найди свой год рождения. Если ты родился(-ась) в январе или начале февраля, ты, скорее всего, ещё знак предыдущего года.</p>
+    <div class="grid" id="east"></div>
+    <div class="navr"><button class="btn ghost" type="button" data-go="1">Назад</button><span class="need" data-need="e">Выбери животное</span><button class="btn" type="button" data-go="3" data-req="e">Дальше</button></div>
+  </div>
+
+  <div class="view" data-v="3">
+    <h2>Что хочешь узнать?</h2>
+    <button class="btn gold pulse" type="button" id="shakeAll" style="width:100%;margin-bottom:14px">Потрясти шар: пусть решит магия!</button>
+    <p class="lead" style="margin-bottom:8px">или выбери сферу жизни:</p>
+    <div class="grid sph" id="sph"></div>
+    <div class="navr"><button class="btn ghost" type="button" data-go="2">Назад</button></div>
+  </div>
+
+  <div class="view" data-v="4" id="res"></div>
+</div></section>
+</main>
+
+<style>
+.fact2{background:#fff;border:3px dashed #ead7b5;border-radius:16px;padding:10px 14px;font-size:16px;color:#5a3a2c}
+.fact2 b{color:var(--pine)}
+.sph .tile{min-height:96px}
+.sph .tile b{font-size:18px}
+.ic{width:40px;height:40px}
+.r-who{font-weight:900;color:#a06a3a;font-size:15px;text-align:center}
+.r-name{font:400 clamp(30px,3vw,48px)/1.05 Lobster,cursive;text-align:center;margin:0 0 6px}
+.r-name.shine{background-image:linear-gradient(100deg,#e8344e 0,#ffb000 25%,#1f7a4f 50%,#e8344e 75%,#ffb000 100%)}
+.badge{align-self:center;display:inline-flex;align-items:center;gap:8px;background:var(--pine);color:#fff;font-weight:900;padding:6px 16px;border-radius:99px;font-size:16px;margin-bottom:10px}
+.badge svg{width:24px;height:24px}
+.r-main{font-size:clamp(19px,1.5vw,23px);line-height:1.35;font-weight:800;text-align:center;margin:0 0 12px;color:var(--pink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.card{background:#fff;border-radius:18px;padding:10px 14px;border:3px solid #ead7b5;font-size:15px;line-height:1.4;animation:pop .6s backwards}
+.card h3{font-size:14px;font-weight:900;color:var(--berry);margin-bottom:4px;display:flex;gap:6px;align-items:center}
+.card:nth-child(2){animation-delay:.15s}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.mini div{background:#fff3d1;border-radius:14px;padding:6px 8px;text-align:center;font-weight:800;font-size:14px;line-height:1.3;animation:pop .6s backwards .3s}
+.mini span{display:block;font-size:12px;color:#a06a3a;font-weight:900}
+.mini em{font-style:normal;font:400 24px/1 Lobster,cursive;color:var(--berry)}
+.advice{background:linear-gradient(90deg,#1f7a4f,#14663c);color:#fff;border-radius:18px;padding:10px 16px;text-align:center;font-weight:800;font-size:16px;margin-bottom:6px}
+.advice b{color:var(--gold)}
+.note{font-size:13px;color:#8a6a55;text-align:center;margin:0 0 6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:auto}
+.acts .btn{font-size:17px;min-height:54px;padding:10px 20px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.bench svg{max-height:44vh}.top{padding-top:64px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}.btn{font-size:18px;padding:12px 22px}}
+</style>
+
+<style>
+.belt{position:fixed;left:0;right:0;bottom:0;height:92px;z-index:1;pointer-events:none}
+.belt::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#2b2b33 0 30px,#3c3c46 30px 60px);border-top:6px solid #8a8f99;animation:belt 1.2s linear infinite}
+@keyframes belt{to{background-position:60px 0}}
+.belt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-radial-gradient(circle at 15px 5px,#bbb 0 4px,#555 5px 30px)}
+.gift{position:absolute;bottom:34px;left:-80px;width:54px;height:46px;border-radius:6px;animation:ride 22s linear infinite}
+.gift::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:var(--r)}
+.gift::after{content:"";position:absolute;left:0;right:0;top:16px;height:9px;background:var(--r)}
+@keyframes ride{to{transform:translateX(calc(100vw + 160px))}}
+</style>
+<div class="belt" aria-hidden="true" id="belt"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.random()*a.length|0];
+
+/* ---------- данные ---------- */
+/* порядок сфер: любовь, деньги, успехи, энергия, путешествия, друзья, мечты */
+const ZOD=[
+ ['♈','Овен','21.03–19.04',[
+  'Звёзды советуют Овнам не торопить события: в 2027 терпение и внимание к мелочам сделают отношения крепче любых громких жестов.',
+  'Деньги любят твоё упорство: доводи начатое до конца, а импульсивные покупки в начале года отложи хотя бы до весны.',
+  'Год доведения дел до финала: Овен, который закончит начатое, к декабрю соберёт целый урожай побед.',
+  'Энергии у тебя через край, но звёзды просят ровного темпа: в 2027 регулярность важнее рекордов.',
+  'Лучшее время для спонтанных поездок — весна и начало лета, пока Юпитер до 26 июля во Льве, в огненном знаке, как и ты. Хватай чемодан!',
+  'Друзья оценят, что в 2027 ты не только зажигаешь идеи, но и доводишь общие планы до конца.',
+  'Мечта сбудется по формуле «маленький шаг каждый день». Терпение — твой тайный супергерой года.']],
+ ['♉','Телец','20.04–20.05',[
+  'Год, чтобы отпустить старые обиды и освободить место для нового тепла. Спокойная и надёжная любовь — твой формат 2027.',
+  'Деньгам нужна система: заведи «копилку мечты», и к декабрю она приятно потяжелеет.',
+  'Выбери одну устойчивую цель и иди к ней без суеты: в 2027 выигрывает тот, кто не распыляется.',
+  'Твоя сила в ритуалах: прогулка, вкусный завтрак, крепкий сон. Стабильность сделает год бодрым.',
+  'Поездка, которую ты давно откладываешь, в 2027 наконец впишется в бюджет. Спланируй заранее, и всё сложится.',
+  'Старые друзья вернутся с тёплыми словами, а надёжные люди останутся рядом надолго.',
+  'Мечта станет реальностью, если превратить её в план с цифрами. Ты это умеешь, и звёзды это видят.']],
+ ['♊','Близнецы','21.05–20.06',[
+  'Слова — твоя магия. Одно вовремя отправленное сообщение изменит многое, только в дни ретроградного Меркурия перечитай его дважды.',
+  'Новые знания принесут новые доходы: курс, навык или подработка окупятся. Договоры проверяй особенно внимательно.',
+  'Год учёбы и информации: то, что ты освоишь в 2027, станет твоим главным козырем.',
+  'Голове нужен отдых от чатов: цифровой детокс раз в неделю зарядит лучше кофе.',
+  'Тебя ждут короткие, но яркие поездки. Билеты на февраль, июнь–июль и октябрь (ретроградный Меркурий) проверь дважды.',
+  'Новые знакомства посыплются как конфетти: 2027 заметно расширит твой круг общения.',
+  'Найди одну главную цель среди сотни интересов, и в 2027 она выстрелит.']],
+ ['♋','Рак','21.06–22.07',[
+  'Год партнёрства: говори о чувствах и ожиданиях прямо, и отношения выйдут на новый уровень.',
+  'Общие деньги в 2027 — важная тема: договорённости «на берегу» сберегут и нервы, и бюджет.',
+  'Успех придёт через партнёрство и командную работу. Найди своих людей и не бойся просить поддержки.',
+  'Личные границы — тоже забота о здоровье. Учись говорить «нет» без чувства вины.',
+  'Лучшие поездки года — с близкими. Даже выходные за городом станут маленьким праздником.',
+  'Ты точно узнаешь, кто рядом по-настоящему, и эти люди останутся с тобой надолго.',
+  'Реалистичные ожидания — не скучно, а мудро. Мечта сбудется, если разделить её на шаги.']],
+ ['♌','Лев','23.07–22.08',[
+  'До 26 июля Юпитер гостит в твоём знаке: ты притягиваешь взгляды и комплименты. Сияй смело!',
+  'Первая половина года — время заявить о своих талантах: признание принесёт и денежные бонусы.',
+  'Юпитер во Льве до конца июля делает тебя звездой: проси, предлагай, выступай — тебя услышат.',
+  'Полное солнечное затмение во Льве 2 августа — сигнал перезагрузиться. Отпуск в августе будет очень кстати.',
+  'Весна и лето — твой сезон приключений, пока Юпитер, планета удачи, на твоей стороне.',
+  'Друзья будут тянуться к тебе, как к камину в холодный вечер. Ты центр притяжения 2027.',
+  'Августовское затмение поможет сбросить старые роли. Самое время стать тем, кем давно хочется.']],
+ ['♍','Дева','23.08–22.09',[
+  'Меньше самокритики, больше нежности к себе, и партнёр это почувствует. С 26 июля Юпитер в твоём знаке добавит удачи и в любви.',
+  'Вторая половина 2027 особенно щедрая: с переходом Юпитера в Деву 26 июля финансы начнут расти.',
+  'С 26 июля Юпитер приходит в Деву: рост, новые роли и признание твоей аккуратности.',
+  'Твоё здоровье любит порядок, но не перфекционизм. Идеальный режим не обязателен, обязательна радость.',
+  'Поездка во второй половине года, когда Юпитер в твоём знаке, окажется удачной во всех смыслах.',
+  'Перестань требовать идеала от себя и других, и 2027 подарит тебе очень тёплую компанию.',
+  'Звёзды дают зелёный свет: с конца июля начинается твой год удачи, самое время для мечты.']],
+ ['♎','Весы','23.09–22.10',[
+  'Год покажет, кто рядом по-настоящему. В любви выигрывает честный разговор, а не угадывание мыслей.',
+  'Твоя суперсила — переговоры: договаривайся о достойных условиях, в 2027 это сработает.',
+  'Карьерные шаги зависят от умения договариваться и обозначать границы. А это ты умеешь!',
+  'Баланс — твоё слово года: работа, отдых и сон на равных чашах весов.',
+  'Отличный год для поездок вдвоём: делить впечатления вдвойне приятно.',
+  'Надёжные люди проявятся, а случайные тихо уйдут. И это к лучшему.',
+  'Красота и гармония — твоя стихия, а Огненная Коза любит творчество. Год для красивых проектов.']],
+ ['♏','Скорпион','23.10–21.11',[
+  'В 2027 в отношениях побеждает прозрачность: меньше тайн, больше доверия и страсти.',
+  'Перемены придут через новые финансовые и цифровые возможности. Присмотрись к онлайн-идеям!',
+  'Цифровые проекты и новые инструменты станут твоим трамплином к успеху.',
+  'Сильные перемены требуют сил: регулярный отдых и прогулки помогут пройти год легко.',
+  'Неожиданное приглашение может обернуться лучшей поездкой года. Соглашайся!',
+  'Откровенность сблизит тебя с теми, кто давно был рядом, но держался на расстоянии.',
+  'Твоя трансформация в 2027 — как бабочка из кокона. Не бойся меняться.']],
+ ['♐','Стрелец','22.11–21.12',[
+  'Вдохновение плюс внимание к мелочам — рецепт тёплых отношений в 2027.',
+  'Финансовый рост реален, если добавить к энтузиазму таблицу расходов. Звёзды гарантируют: работает.',
+  'Большой потенциал роста! Формула года: вдохновение × дисциплина = успех.',
+  'Спорт с друзьями, походы и движение — лучшее лекарство для Стрельца в 2027.',
+  'Стрельцы и путешествия — любовь навсегда. 2027 обещает минимум одну поездку мечты.',
+  'Твой оптимизм заразителен: вокруг тебя соберётся отличная компания.',
+  'Записывай планы, а не только мечтай о них, и 2027 приятно удивит.']],
+ ['♑','Козерог','22.12–19.01',[
+  'Не путай любовь с рабочим графиком: время для близких — тоже важный проект года.',
+  'Шанс на рост доходов и повышение! Финансы 2027 улучшатся, и ты это заслужил(а).',
+  'Повышение и новые обязанности уже на горизонте. Ты готов(а), только не забывай делегировать.',
+  'Главное правило года: не перерабатывать. Отдых — обязательный пункт в плане.',
+  'Запланируй отпуск заранее и не отменяй его «из-за работы». Звёзды проверят!',
+  'Друзья помогут тебе выдохнуть. Соглашайся на встречи, даже когда кажется, что некогда.',
+  'Твоя давняя цель в 2027 станет ближе на целую ступеньку. Ты на верном пути.']],
+ ['♒','Водолей','20.01–18.02',[
+  'Неожиданные знакомства через друзей и сообщества: в 2027 любовь может прийти из общего чатика.',
+  'Свежие идеи и цифровые проекты могут стать новым источником дохода.',
+  'Командные проекты и новые роли в коллективе — твоя зона роста в 2027.',
+  'Новое хобби с движением — танцы, йога, велосипед — зарядит тебя на весь год.',
+  'Групповые поездки и фестивали — твой формат года. Чем больше компания, тем веселее.',
+  'Год сообществ: новые люди, новые чаты, новые единомышленники.',
+  'Твои «безумные» идеи в 2027 вдруг окажутся гениальными. Не прячь их!']],
+ ['♓','Рыбы','19.02–20.03',[
+  'Первая половина года романтичная и вдохновенная, вторая — время превратить чувства в общие планы.',
+  'Творческий подход принесёт доход, а во второй половине года стоит навести порядок в финансах.',
+  'Весной вдохновение на максимуме — начинай проекты. Летом и осенью доводи их до результата.',
+  'Вода, сон и спокойная музыка — твои главные помощники в 2027.',
+  'Поездка к морю или реке будет особенно целебной для души.',
+  'Твоя чуткость притягивает людей: в 2027 тебя будут ценить за умение выслушать.',
+  'Мечтай смело весной, а с лета бери календарь и превращай мечты в шаги.']]
+];
+const EAST=[
+ ['Крыса','1972 · 1984 · 1996 · 2008',[
+  'Коза ценит уют, и твои отношения в 2027 станут тёплыми и по-домашнему нежными.',
+  'Год спокойных накоплений: Крыса умеет копить, а Коза поможет не тратить на ерунду.',
+  'Твоя находчивость плюс творческая энергия Козы — и задачи будут решаться будто сами.',
+  'Обустрой уютное гнёздышко: хороший сон в 2027 — твой главный источник сил.',
+  'Небольшие поездки к родным принесут больше радости, чем дальние перелёты.',
+  'Приглашай друзей в гости: год Козы любит душевные посиделки.',
+  'Мечта о своём уютном уголке в 2027 станет заметно ближе.']],
+ ['Бык','1973 · 1985 · 1997 · 2009',[
+  'Бык и Коза — традиционные противоположности, так что в любви выручат гибкость и умение уступать.',
+  'Деньги будут, но без резких движений: год просит осторожности в крупных тратах.',
+  'Меньше упрямства, больше гибкости, и год Козы откроет неожиданные двери.',
+  'Не взваливай всё на себя: в 2027 Быку особенно важно отдыхать.',
+  'Спокойный отдых на природе подойдёт тебе лучше шумных туров.',
+  'Друзья помогут сгладить острые углы года. Не стесняйся просить о помощи.',
+  'Попробуй новое творческое хобби: Коза обожает, когда Бык мечтает.']],
+ ['Тигр','1974 · 1986 · 1998 · 2010',[
+  'Огненная стихия года добавит страсти, а мягкость Козы — нежности. Отличное сочетание!',
+  'Смелые идеи принесут доход, если перед прыжком посчитать риски.',
+  'Огненная Коза поддержит твои смелые проекты. Добавь щепотку дипломатии, и победа твоя.',
+  'Энергии много — направь её в спорт, а не в споры.',
+  'Приключения зовут! Год Огня подходит для ярких путешествий.',
+  'Твоя смелость вдохновляет: друзья пойдут за тобой куда угодно.',
+  'Год творческих побед: начни то, что давно откладывал(а).']],
+ ['Кролик','1975 · 1987 · 1999 · 2011',[
+  'Кролик — лучший друг Козы! Год гармонии, нежности и приятных свиданий.',
+  'Удача на твоей стороне: возможны приятные бонусы и подарки.',
+  'Год Козы — твой союзник: всё, что связано с красотой и уютом, пойдёт в гору.',
+  'Спокойный ритм года подарит силы и прекрасное самочувствие.',
+  'Уютные поездки в красивые места — именно то, что прописали звёзды.',
+  'Круг общения станет теплее, а старые друзья — ближе.',
+  'Мечты о гармонии в 2027 сбудутся почти без усилий.']],
+ ['Дракон','1964 · 1976 · 1988 · 2000',[
+  'Коза любит красоту, Дракон — размах. Романтические жесты в 2027 удадутся на славу.',
+  'Масштабные идеи принесут доход, если добавить к ним терпения.',
+  'Год эффектных проектов: ты умеешь делать масштабно, а Коза — красиво.',
+  'Береги энергию и не пытайся успеть всё сразу.',
+  'Красивые города и впечатляющие пейзажи — твой формат 2027.',
+  'Друзья оценят твою щедрость и ответят тем же.',
+  'Творческие амбиции в год Козы особенно уместны. Мечтай по-крупному!']],
+ ['Змея','1965 · 1977 · 1989 · 2001',[
+  'Твоя мудрость и мягкость года Козы создадут спокойную и глубокую любовь.',
+  'Интуиция подскажет верные финансовые решения. Доверяй ей!',
+  'Дипломатия в 2027 ценится на вес золота, а это твоя суперсила.',
+  'Спокойствие и размеренность — лучший рецепт здоровья в этом году.',
+  'Неспешные путешествия с атмосферой и вкусной едой — твой идеальный отдых.',
+  'К тебе придут за советом, и твоё слово поможет многим.',
+  'Тихая мечта, которую ты бережёшь, в 2027 начнёт сбываться.']],
+ ['Лошадь','1966 · 1978 · 1990 · 2002',[
+  'Лошадь передаёт эстафету Козе, а они давние союзники. После бурного 2026-го любовь станет спокойнее и теплее.',
+  'Год пожинать плоды: вложенное в 2026-м начнёт приносить доход.',
+  'Коза-союзница поможет закрепить успехи прошлого года.',
+  'После твоего бурного года пора выдохнуть и восстановиться.',
+  'Отдых без спешки, наконец-то! Ты его заслужил(а).',
+  'Друзья, которые были рядом в 2026-м, станут ещё ближе.',
+  'Мечты, начатые в твой год, в 2027 обретут форму.']],
+ ['Коза','1967 · 1979 · 1991 · 2003',[
+  'Это твой год! Любовь будет нежной, только не забывай заботиться и о себе.',
+  'По традиции в свой год лучше не рисковать крупными суммами. Спокойствие — твой капитал.',
+  'Год твоего творчества и мягкой силы, только не бери на себя всё сразу.',
+  'Носи красное на удачу и береги силы: в свой год это особенно важно.',
+  'Уютные поездки в красивые места подарят вдохновение на весь год.',
+  'Все захотят отпраздновать твой год вместе с тобой. Наслаждайся!',
+  'Огненная Коза — это ты. Творческие мечты в 2027 под особой защитой.']],
+ ['Обезьяна','1968 · 1980 · 1992 · 2004',[
+  'Коза готовит сцену, а 2028-й — твой год. В 2027 отношения набирают силу для большого выхода.',
+  'Используй 2027 для подготовки: накопления сейчас — трамплин для 2028-го.',
+  'Год репетиции перед твоим большим выходом в 2028-м. Готовься и учись!',
+  'Набирайся сил: впереди твой год.',
+  'Разведай новые места, а в 2028-м вернёшься туда с триумфом.',
+  'Собирай свою команду: в твой год она очень пригодится.',
+  'Напиши план мечты в 2027-м, и в 2028-м он стартует.']],
+ ['Петух','1969 · 1981 · 1993 · 2005',[
+  'Твоя заботливость и романтика Козы сделают год нежным.',
+  'Организованность — твой козырь: аккуратный бюджет в 2027 даст приятный результат.',
+  'Порядок плюс творчество Козы — это красиво. Год аккуратных, но очень приятных успехов.',
+  'Режим и порядок подарят тебе бодрость на весь год.',
+  'Хорошо спланированная поездка пройдёт идеально.',
+  'Друзья оценят твою надёжность и пунктуальность.',
+  'Мечта станет ближе, если внести её в список дел.']],
+ ['Собака','1970 · 1982 · 1994 · 2006',[
+  'Год доверия: твоя верность будет вознаграждена тёплой взаимностью.',
+  'Надёжность принесёт стабильный доход без потрясений.',
+  'Тебе доверят важное, и ты справишься на отлично.',
+  'Дом станет твоей крепостью и местом силы.',
+  'Поездки с семьёй и друзьями запомнятся надолго.',
+  'Верные люди рядом — главное богатство 2027-го.',
+  'Мечта о крепком и тёплом доме сбывается.']],
+ ['Свинья','1971 · 1983 · 1995 · 2007',[
+  'Свинья (Кабан) — союзник Козы! Год нежности и щедрых романтических сюрпризов.',
+  'Год щедрости: деньги будут приходить и уходить на радость тебе и близким.',
+  'Удача на твоей стороне: дружба с Козой откроет приятные двери.',
+  'Вкусные застолья — да, но и про прогулки не забывай!',
+  'Гастрономические путешествия — твой хит 2027-го.',
+  'Твой дом станет местом сбора лучшей компании года.',
+  'Мечты о приятной и сытой жизни в 2027 становятся реальностью.']]
+];
+const IC={
+ love:'<svg viewBox="0 0 40 40"><path d="M20 35 C4 24 2 14 8 9 c5 -4 10 -2 12 3 c2 -5 7 -7 12 -3 c6 5 4 15 -12 26z" fill="#e8344e"/><path d="M10 12 c2 -2 5 -2 6 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/></svg>',
+ money:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#ffbf3a"/><circle cx="20" cy="20" r="11" fill="none" stroke="#c08a1c" stroke-width="2"/><path d="M16 14 h6 a3 3 0 0 1 0 6 h-6 v8 M14 24 h8" stroke="#8a5a00" stroke-width="2.5" fill="none"/></svg>',
+ win:'<svg viewBox="0 0 40 40"><path d="M12 6 h16 v8 a8 8 0 0 1 -16 0z" fill="#ffbf3a"/><path d="M12 9 h-5 a5 5 0 0 0 5 7 M28 9 h5 a5 5 0 0 1 -5 7" stroke="#ffbf3a" stroke-width="3" fill="none"/><rect x="17" y="21" width="6" height="8" fill="#c08a1c"/><rect x="11" y="29" width="18" height="6" rx="2" fill="#6b3f22"/></svg>',
+ health:'<svg viewBox="0 0 40 40"><path d="M23 3 L9 23 h10 l-3 14 L31 16 h-10z" fill="#ffbf3a" stroke="#c08a1c" stroke-width="1.5"/></svg>',
+ trip:'<svg viewBox="0 0 40 40"><rect x="7" y="12" width="26" height="22" rx="4" fill="#2f6fd1"/><rect x="15" y="6" width="10" height="7" rx="2" fill="none" stroke="#1d4a99" stroke-width="3"/><path d="M7 20 h26" stroke="#fff" stroke-width="2"/><circle cx="12" cy="36" r="2.5" fill="#333"/><circle cx="28" cy="36" r="2.5" fill="#333"/></svg>',
+ friends:'<svg viewBox="0 0 40 40"><circle cx="14" cy="14" r="6" fill="#1f7a4f"/><circle cx="27" cy="14" r="6" fill="#e8344e"/><path d="M3 34 c1 -9 6 -12 11 -12 s10 3 11 12z" fill="#1f7a4f"/><path d="M16 34 c1 -9 6 -12 11 -12 s10 3 11 12z" fill="#e8344e"/></svg>',
+ dream:'<svg viewBox="0 0 40 40"><path d="M20 3 l5 11 12 2 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -2z" fill="#b06ae0"/><circle cx="31" cy="6" r="2" fill="#ffbf3a"/><circle cx="7" cy="30" r="2" fill="#ffbf3a"/></svg>'
+};
+const SPH=[
+ {id:'love',n:'Любовь',s:'сердечные дела',p:[
+  'Звёзды шепчут: в 2027 кто-то очень приятный скажет тебе «возьми телефон, детка». Бери, не раздумывая!',
+  'Бабочек в животе будет больше, чем ты сможешь объяснить. Можно? Можно. А зачем? Затем, что это счастье!',
+  'Твоё сердце в 2027 будет «на богатом»: фа, ватафа, сплошная романтика и тёплые объятия.',
+  'Кто-то произнесёт твоё имя с таким же восторгом, с каким Данил Колбасенко произносит своё. Готовься краснеть.']},
+ {id:'money',n:'Деньги',s:'кошелёк и достаток',p:[
+  'Финансовый прогноз: в 2027 ты купишь огурцы зимой и даже не посмотришь на ценник. Вот это уровень жизни!',
+  'Деньги придут к тебе с вопросом «можно, а зачем?», а ты им: «можно, и даже нужно!»',
+  'Курс твоего настроения растёт, а курс кошелька подтягивается следом. Эльфы-бухгалтеры всё перепроверили.',
+  'Аура богатства включена: пепе, шнейне, кешбэк. Главное — не потрать всё на мандарины для эльфов.']},
+ {id:'win',n:'Успехи',s:'дела и победы',p:[
+  'В 2027 ты легко сделаешь то, что раньше казалось сложным, и все спросят: «Как?!» А ты просто ответишь «сикс-севен» и улыбнёшься.',
+  'Эльфы-аналитики прогнозируют: твоих побед будет больше, чем подарков на нашем конвейере в декабре.',
+  'Всё сложное в 2027 сдастся без боя. Вот такие дела, собачка — и только хорошие!',
+  'Ты пойдёшь к своей цели с упорством того самого пингвина, только направление будет верное, а в конце ждёт успех.']},
+ {id:'health',n:'Энергия',s:'здоровье и силы',p:[
+  'Заряд на 2027 год как у новогодней гирлянды: мигаешь, сияешь и радуешь всех вокруг.',
+  'Звёзды прописали: восемь часов сна, прогулки и смех три раза в день после еды. Эльфы будут проверять!',
+  'Ты будешь просыпаться бодрым(-ой), как будто на дворе снова 2016-й, прайм-эра, и всё просто и весело.',
+  'Твои шаги в 2027 сложатся в маленькое кругосветное путешествие. Огненная Коза одобряет: двигайся, но с удовольствием.']},
+ {id:'trip',n:'Путешествия',s:'новые места',p:[
+  'В 2027 чемодан начнёт ревновать тебя к дивану. Новые города, новые закаты, новые фото в галерее.',
+  'Карта мира шепчет твоё имя. Можно поехать? Можно. А зачем? За впечатлениями, конечно!',
+  'Эльфы уже упаковали тебе одну поездку мечты и как минимум одну придорожную самсу, которая станет легендой.',
+  'Ты увидишь место, от которого скажешь «вау» вслух. Как в 2016-м, только ещё лучше.']},
+ {id:'friends',n:'Друзья',s:'близкие и команда',p:[
+  'Рядом будут люди, с которыми ты смеёшься до слёз над мемами, которые больше никто не понимает.',
+  'Прогноз дружбы: чатик с друзьями станет самым тёплым местом в твоём телефоне.',
+  'Ты будешь тем самым человеком, который в трудный день скажет «вот такие дела, собачка» — и всем сразу станет легче.',
+  'Тёплых объятий в 2027 будет больше, чем мандаринов в декабре. Эльфы лично пересчитали.']},
+ {id:'dream',n:'Мечты',s:'вдохновение и хобби',p:[
+  'Муза в 2027 переезжает к тебе на постоянной основе. Предупреди домашних!',
+  'Ты наконец сделаешь то, о чём давно мечтаешь, и удивишься: «А что, так можно было?» Можно!',
+  'Идеи будут приходить в душе, в автобусе и в очереди. Записывай: одна из них станет хитом 2027 года.',
+  'Огненная Коза обожает творчество, а значит, 2027 — твой год, чтобы начать хобби, о котором ты говоришь с 2016-го.']}
+];
+const ELVES=['Эльф Пряник','Эльфийка Корица','Эльф Бубенчик','Эльфийка Ириска','Эльф Мандаринчик','Эльфийка Зефирка','Эльф Леденец','Эльфийка Снежана'];
+const GIFTS=['красный шарф (цвет Огненной Козы!)','тёплые носки с оленями','кружка какао с зефирками','билет на приключение','мандарин удачи','плед и сериал без спойлеров','целый выходной без будильника','новая записная книжка мечты'];
+const MONTHS=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const ADV=['Улыбайся чаще: это бесплатно, а работает как премия.','Будь собой — остальные роли уже заняты.','Хорошее уже в пути, не забудь открыть ему дверь.','Маленький шаг каждый день — и к декабрю ты на вершине.','Ешь мандарины, обнимай близких, верь в чудо.','Если что-то пошло не так: «вот такие дела, собачка» — и пробуй снова.','Можно ли быть счастливым(-ой) в 2027? Можно. А зачем? Просто потому что!','Самое лучшее начнётся с твоего «а давай!»'];
+
+/* ---------- состояние ---------- */
+const st={name:'',z:null,e:null,sph:null,step:0};
+
+$('#zod').innerHTML=ZOD.map((z,i)=>`<button type="button" class="tile" aria-pressed="false" data-k="z" data-i="${i}"><span class="g">${z[0]}&#xFE0E;</span><b>${z[1]}</b><small>${z[2]}</small></button>`).join('');
+$('#east').innerHTML=EAST.map((e,i)=>`<button type="button" class="tile" aria-pressed="false" data-k="e" data-i="${i}">${i===7?'<span class="tag">символ 2027</span>':''}<b>${e[0]}</b><small>${e[1]}</small></button>`).join('');
+$('#sph').innerHTML=SPH.map((s,i)=>`<button type="button" class="tile" data-s="${i}"><span class="ic">${IC[s.id]}</span><b>${s.n}</b><small>${s.s}</small></button>`).join('');
+
+$$('.tile[data-k]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.k;st[k]=+b.dataset.i;
+  $$(`.tile[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  bell(880+Math.random()*400,.25);sync();
+}));
+$('#name').addEventListener('input',e=>{st.name=e.target.value.trim()});
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{const r=b.dataset.req;if(r&&st[r]===null)return;show(+b.dataset.go)}));
+$$('#sph .tile').forEach(b=>b.addEventListener('click',()=>run(+b.dataset.s,false)));
+$('#shakeAll').addEventListener('click',()=>run(Math.random()*SPH.length|0,true));
+
+function sync(){
+  $$('[data-req]').forEach(b=>b.disabled=st[b.dataset.req]===null);
+  $$('[data-need]').forEach(s=>s.style.visibility=st[s.dataset.need]===null?'visible':'hidden');
+  $$('#dots i').forEach((d,i)=>d.classList.toggle('on',i===st.step));
+}
+function show(n){
+  st.step=n;$$('.view').forEach(v=>v.classList.toggle('on',+v.dataset.v===n));sync();
+  if(n===1)setTimeout(()=>$('#name').focus({preventScroll:true}),300);
+  poke();
+}
+
+/* ---------- звук ---------- */
+let ac=null,sound=true;
+function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch{ac=null}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function bell(f,d=.6,t=0,g=.16){
+  if(!sound)return;const a=ctx();if(!a)return;const t0=a.currentTime+t;
+  [1,2.76,5.4].forEach((m,i)=>{const o=a.createOscillator(),v=a.createGain();o.type='sine';o.frequency.value=f*m;v.gain.setValueAtTime(g/(i+1),t0);v.gain.exponentialRampToValueAtTime(.0001,t0+d/(i*.6+1));o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+d)});
+}
+function jingle(){ // «Jingle Bells», 1857
+  const E=659,G=784,C=523,D=587,n=[E,E,E,0,E,E,E,0,E,G,C,D,E];
+  n.forEach((f,i)=>f&&bell(f,.5,i*.16,.12));
+}
+function swish(){
+  if(!sound)return;const a=ctx();if(!a)return;const len=a.sampleRate*1.4,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/len)*.25*(1+Math.sin(i/1800));
+  const s=a.createBufferSource(),f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2400;s.buffer=b;s.connect(f).connect(a.destination);s.start();
+}
+$('#snd').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent='Звук: '+(sound?'вкл':'выкл');e.currentTarget.setAttribute('aria-pressed',sound);if(sound)bell(1046,.4)});
+
+/* ---------- запуск прогноза ---------- */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let busy=false;
+function run(si,magic){
+  if(busy)return;busy=true;st.sph=si;
+  const s=$('#stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
+  swish();jingle();
+  const r=$('#globe').getBoundingClientRect();
+  const iv=setInterval(()=>burst(r.left+r.width/2,r.top+r.height*.45,25),200);
+  setTimeout(()=>{clearInterval(iv);s.classList.remove('shake');render(magic);show(4);burst(innerWidth/2,innerHeight*.4,220,true);bell(1318,1.2,0,.12);bell(1568,1.2,.12,.1);busy=false},reduce?60:1900);
+}
+function render(magic){
+  const nm=st.name||'Дорогой волшебник',z=ZOD[st.z],e=EAST[st.e],s=SPH[st.sph];
+  $('#res').innerHTML=`
+   <div class="r-who">Прогноз эльфов на 2027 год для</div>
+   <div class="r-name shine">${esc(nm)}</div>
+   <span class="badge">${IC[s.id]}${magic?'Шар выбрал сферу: ':''}${s.n}</span>
+   <p class="r-main">${rnd(s.p)}</p>
+   <div class="cards">
+     <div class="card"><h3>${z[0]}&#xFE0E; ${z[1]}: ${s.n.toLowerCase()} в 2027</h3>${z[3][st.sph]}</div>
+     <div class="card"><h3>${e[0]}: ${s.n.toLowerCase()} в год Козы</h3>${e[2][st.sph]}</div>
+   </div>
+   <div class="mini">
+     <div><span>Число удачи</span><em>${(Math.random()*98|0)+2}</em></div>
+     <div><span>Звёздный месяц</span>${MONTHS[Math.random()*12|0]}</div>
+     <div><span>Эльф-хранитель</span>${rnd(ELVES)}</div>
+     <div><span>Подарок судьбы</span>${rnd(GIFTS)}</div>
+   </div>
+   <div class="advice"><b>Совет эльфа:</b> ${rnd(ADV)}</div>
+   <p class="note">Сфотографируй прогноз на память! Он шуточный, а вот верить в хорошее можно всерьёз.</p>
+   <div class="acts">
+     <button class="btn ghost" type="button" id="other">Другая сфера</button>
+     <button class="btn gold" type="button" id="again">Потрясти ещё раз</button>
+     <button class="btn" type="button" id="next">Следующий участник</button>
+   </div>`;
+  $('#other').onclick=()=>show(3);
+  $('#again').onclick=()=>run(Math.random()*SPH.length|0,true);
+  $('#next').onclick=reset;
+}
+function reset(){
+  Object.assign(st,{name:'',z:null,e:null,sph:null});$('#name').value='';
+  $$('.tile[data-k]').forEach(x=>x.setAttribute('aria-pressed','false'));show(0);
+}
+// простой: через 2 минуты без касаний — на старт
+let idle;function poke(){clearTimeout(idle);idle=setTimeout(()=>{if(st.step>0&&!busy)reset()},120000)}
+addEventListener('pointerdown',poke);
+
+/* ---------- гирлянда, снег в шаре, конвейер ---------- */
+const cols=['#ff4d6d','#ffcf5a','#4dffb0','#5ab4ff','#ff8fe0'];
+$('#bulbs').innerHTML=Array.from({length:40},(_,i)=>{const x=i*40+20,ph=(x%400)/400,y=70+80*Math.sin(Math.PI*ph);
+  return `<g transform="translate(${x} ${y.toFixed(1)})"><rect x="-4" y="-4" width="8" height="8" fill="#173b22"/><ellipse class="bulb" style="animation-delay:${(-(i%5)*.32).toFixed(2)}s;filter:drop-shadow(0 0 8px ${cols[i%5]})" cy="12" rx="8" ry="12" fill="${cols[i%5]}"/></g>`}).join('');
+$('#flakes').innerHTML=Array.from({length:40},(_,i)=>{const x=160+((i*73)%280),y=100+((i*37)%110),d=(3.5+(i%5)*1.2).toFixed(1),dl=(-(i*.41)%6).toFixed(2),r=(1.6+(i%4)*.8).toFixed(1);
+  return `<circle class="flake" cx="${x}" cy="${y}" r="${r}" fill="#fff" style="animation-duration:${d}s;animation-delay:${dl}s"/>`}).join('');
+const gc=['#e8344e','#ffcf5a','#1f7a4f','#2f6fd1','#b06ae0'],rc=['#ffcf5a','#e8344e','#ffcf5a','#fff','#ffcf5a'];
+$('#belt').innerHTML=Array.from({length:7},(_,i)=>`<div class="gift" style="background:${gc[i%5]};--r:${rc[i%5]};animation-delay:${-i*3.2}s;height:${38+(i%3)*10}px"></div>`).join('');
+
+/* ---------- снег и искры ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let snow=[],sp=[];const dpr=Math.min(devicePixelRatio||1,2);
+function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;snow=Array.from({length:Math.min(160,innerWidth/8|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*2.6+.8)*dpr,v:(Math.random()*.7+.3)*dpr,o:Math.random()*6}))}
+const fxRO=new ResizeObserver(size);fxRO.observe(document.documentElement);size();
+const pc=['#ffcf5a','#fff6c8','#ff4d6d','#4dffb0','#5ab4ff','#ff8fe0'];
+function burst(x,y,n,conf){if(reduce)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(Math.random()*(conf?11:6)+2)*dpr;
+  sp.push({x:x*dpr,y:y*dpr,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(conf?6:2)*dpr,l:1,c:rnd(pc),s:(Math.random()*4+2)*dpr,r:Math.random()*6,q:conf&&Math.random()<.6})}}
+function star(x,y,r){cx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.fill()}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.8)';
+  for(const f of snow){f.y+=f.v;f.o+=.012;f.x+=Math.sin(f.o)*.5*dpr;if(f.y>cv.height){f.y=-6;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}
+  for(const p of sp){p.x+=p.vx;p.y+=p.vy;p.vy+=.22*dpr;p.vx*=.98;p.l-=.012;p.r+=.1;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;
+    if(p.q){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.s,-p.s/2,p.s*2,p.s);cx.restore()}else star(p.x,p.y,p.s*1.4)}
+  cx.globalAlpha=1;sp=sp.filter(p=>p.l>0&&p.y<cv.height+40);
+  if(!reduce)requestAnimationFrame(tick);
+}
+tick();sync();
+}
+</script>
+</body>
+</html>
